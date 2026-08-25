@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Menu digital y pedidos rapidos de Cafe Urbano">
+  <title>Cafe Urbano | Pedido rapido</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Cafe Urbano, inicio">
+      <span class="brand-mark" aria-hidden="true">CU</span>
+      <span><strong>Cafe Urbano</strong><small>Tu pausa, a tu ritmo</small></span>
+    </a>
+    <a class="cart-link" href="#pedido" aria-label="Ver pedido">
+      Pedido <span id="cart-count">0</span>
+    </a>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Pedido rapido, cafe listo</p>
+        <h1 id="hero-title">Tu desayuno sin hacer fila.</h1>
+        <p class="hero-copy">Elegí tus favoritos, aplicá una promo y seguí el estado de tu orden desde el celular.</p>
+        <a class="button button-primary" href="#menu">Ver menu</a>
+      </div>
+      <div class="hero-card" aria-label="Promocion del dia">
+        <span class="hero-icon" aria-hidden="true">&#9749;</span>
+        <p>Promo de la manana</p>
+        <strong>2 cafes + 2 medialunas</strong>
+        <span>Ahorrá un 15% en tu desayuno</span>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Elegí tus favoritos</p><h2 id="menu-title">Menu digital</h2></div>
+        <label class="search-label">Buscar <input id="search" type="search" placeholder="Cafe, tostado..." autocomplete="off"></label>
+      </div>
+      <div class="category-tabs" role="tablist" aria-label="Categorias del menu">
+        <button class="category-tab active" data-category="Todos" role="tab">Todos</button>
+        <button class="category-tab" data-category="Cafes" role="tab">Cafes</button>
+        <button class="category-tab" data-category="Desayunos" role="tab">Desayunos</button>
+        <button class="category-tab" data-category="Dulce" role="tab">Dulce</button>
+      </div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="order-section" id="pedido" aria-labelledby="order-title">
+      <div class="order-panel">
+        <div class="section-heading compact"><div><p class="eyebrow">Paso final</p><h2 id="order-title">Tu pedido</h2></div><button id="clear-cart" class="text-button" type="button">Vaciar</button></div>
+        <div id="cart-items" class="cart-items"><p class="empty-state">Todavia no agregaste productos.</p></div>
+        <div class="summary"><div><span>Subtotal</span><strong id="subtotal">$0</strong></div><div><span>Promo desayuno</span><strong id="discount">-$0</strong></div><div class="total"><span>Total</span><strong id="total">$0</strong></div></div>
+        <form id="order-form" class="order-form">
+          <label>Tu nombre<input id="customer-name" required placeholder="Ej: Martina" maxlength="40"></label>
+          <label>Forma de retiro<select id="pickup"><option>Retiro en mostrador</option><option>Consumir en el local</option></select></label>
+          <button class="button button-primary full" type="submit">Confirmar pedido</button>
+        </form>
+        <div id="order-status" class="order-status" hidden></div>
+      </div>
+    </section>
+  </main>
+  <footer><p>Cafe Urbano <span aria-hidden="true">&middot;</span> MVP educativo</p><p>Pedido simple para una manana mejor.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
